@@ -1,4 +1,15 @@
 # Beaverlert
+<img width="1372" height="453" alt="Beaverlert" src="https://github.com/user-attachments/assets/7236215f-3e70-4327-aae9-872ed2cefea1" />
+
+<br>
+<br>
+
+![beaverlert](https://img.shields.io/badge/beaverlert-incident%20response%20%7C%20lab-c0392b?style=flat-square)
+![terraform](https://img.shields.io/badge/terraform-IaC-7B42BC?style=flat-square&logo=terraform&logoColor=white)
+![docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![aws](https://img.shields.io/badge/cloud-AWS-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)
+![license](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)
+![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 **한국어** | [English](README.en.md)
 
