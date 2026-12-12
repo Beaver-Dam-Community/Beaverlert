@@ -1,0 +1,70 @@
+name: 🦫 Scenario proposal
+description: Ideas for new incident response scenarios
+title: "[Scenario] "
+labels: ["scenario"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome scenarios where learners reconstruct the **entire attack sequence** (entry point, resources accessed, and timeline).
+  - type: textarea
+    id: story
+    attributes:
+      label: Incident overview
+      description: Describe the setting and incident as a briefing for the learner.
+    validations:
+      required: true
+  - type: textarea
+    id: attack_path
+    attributes:
+      label: Attack path
+      description: List the attack steps in order. This issue is public, so there is no need to avoid spoilers.
+      placeholder: |
+        1. Initial access: access key exposed on GitHub
+        2. Discovery: enumerate IAM and S3
+        3. Privilege escalation: ...
+        4. Exfiltration: ...
+    validations:
+      required: true
+  - type: input
+    id: attack
+    attributes:
+      label: MITRE ATT&CK techniques
+      placeholder: e.g. T1078, T1530
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud
+      options:
+        - AWS
+        - Azure
+        - GCP
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - easy
+        - medium
+        - hard
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Detection evidence
+      description: Which logs or traces can learners use to identify the attack?
+      placeholder: Unfamiliar IPs in CloudTrail, GuardDuty findings, VPC Flow Logs ...
+  - type: textarea
+    id: exam
+    attributes:
+      label: Exam question ideas
+      description: Suggest questions for the exam, if any.
+  - type: textarea
+    id: cost
+    attributes:
+      label: Estimated resources and cost
+      placeholder: Two EC2 t3.micro instances, one S3 bucket, approximately $0.1 for a one-hour lab

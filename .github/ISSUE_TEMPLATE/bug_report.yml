@@ -1,0 +1,60 @@
+name: 🐛 Bug report
+description: Report a runtime problem or unexpected behavior
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ./beaverlert apply s01
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario
+      placeholder: e.g. s01-leaked-key
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected component
+      options:
+        - Web (docker compose)
+        - CLI (apply / attack / destroy)
+        - Scenario infrastructure (Terraform)
+        - Attack engine
+        - Exam / grading
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        OS: macOS 15
+        Docker: 27.x
+        AWS region: ap-northeast-2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste error messages or logs. Remove sensitive information such as AWS keys and account IDs.
+      render: shell
