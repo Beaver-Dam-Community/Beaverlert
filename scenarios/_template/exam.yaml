@@ -1,0 +1,22 @@
+# Exam sheet for this scenario. Answers are hidden in the web UI until the learner submits.
+questions:
+  - id: q1
+    type: choice            # choice | short | order
+    prompt: Which service was the initial access vector?
+    options: [EC2, S3, IAM, Lambda]
+    answer: IAM
+    points: 10
+    explanation: The attacker used a leaked access key.
+  - id: q2
+    type: short
+    prompt: What is the IP address the attack came from?
+    answer_from_run: attacker_ip   # filled in from the attack engine's run log
+    points: 10
+    explanation: Every API call in CloudTrail comes from this address.
+  - id: q3
+    type: order
+    prompt: Put the attack steps in order.
+    items: [Discovery, Initial access, Exfiltration, Privilege escalation]
+    answer: [Initial access, Discovery, Privilege escalation, Exfiltration]
+    points: 20
+    explanation: See the timeline on the result page.

@@ -1,45 +1,55 @@
-# Usage flow (draft)
+# Usage flow
 
-How a learner goes from `git clone` to a graded report. Everything runs on the learner's own machine and cloud account.
+How a learner goes from `git clone` to a graded exam. Everything runs on the learner's own machine and cloud account.
 
 ## Requirements
 
 - Docker (with Docker Compose)
 - An AWS account dedicated to labs, with a CLI profile configured
 
-Terraform, Python and the web server all run inside containers, so nothing else needs to be installed.
-
 ## Flow
 
-```
-git clone https://github.com/Beaver-Dam-Community/Beaverlert && cd Beaverlert
-
-./beaverlert init                     # start the web + DB containers, check AWS profile, set region and your IP
-                                      # → web UI at http://localhost:8080
-./beaverlert list                     # list scenarios
-./beaverlert deploy s01               # build the lab (Terraform) and print the briefing
-   … learner sets up detection: CloudTrail, SIEM, EDR …
-./beaverlert attack s01 --pace human  # start an attacker EC2 outside the lab and replay the attack
-   … learner investigates and responds …
-   → http://localhost:8080: submit entry point, resources touched, timeline → graded
-./beaverlert destroy s01              # delete the lab and the attacker EC2
-./beaverlert down                     # stop the local containers
-```
+1. **Clone and enter the repo**
+   ```
+   git clone https://github.com/Beaver-Dam-Community/Beaverlert
+   cd Beaverlert
+   ```
+2. **Start the web**
+   ```
+   docker compose up -d
+   ```
+   Open http://localhost:8080.
+3. **Pick a scenario on the web.** Each scenario page shows the briefing and the commands to run:
+   ```
+   ./beaverlert apply <scenario>
+   ./beaverlert attack <scenario>
+   ```
+4. **Build the lab and launch the attack** from the terminal, as the scenario page shows. Set up detection before running `attack`.
+5. **Open the exam.** After investigating, click **Grade my answers** on the scenario page. It opens an exam-style answer sheet.
+6. **Answer the questions**: multiple choice, short answer, ordering the attack timeline, and so on.
+7. **Submit.** Click **Grade** to score the sheet.
+8. **Review and clean up.** The result page shows the score, an explanation for every question, and the cleanup command:
+   ```
+   ./beaverlert destroy <scenario>
+   ```
 
 ## Components
 
-| Container | Role |
+| Piece | Role |
 |---|---|
-| `web` | Scenario list, lab status, report submission, grading |
-| `db` | Lab state, attack run logs, submissions |
-| `cli` | Runs Terraform and the attack engine. `./beaverlert` is a thin wrapper around `docker compose run cli …` |
+| `web` container | Scenario pages, exam sheets, grading, explanations |
+| `db` container | Lab state, attack run logs, submissions |
+| `./beaverlert` | CLI wrapper in the repo root. Runs Terraform and the attack engine inside a container (`docker compose run cli …`), so the learner does not install Terraform or Python |
 
-The web UI and the CLI share the database, so the web UI can show which labs are deployed and whether an attack is running.
+The web and the CLI share the database, so a scenario page can show whether its lab is deployed and whether the attack has run.
 
-## Answers and grading
+## Scenario exam
 
-- **Fixed answers** (attack path, techniques used) live with each scenario and are loaded by the web container.
-- **Per-run answers** (timestamps, attacker IP, generated resource names) come from the attack engine: it records every step it actually ran into the database.
-- The web UI never shows answers before the learner submits. After submitting, the learner sees the grade and the full answer timeline.
+Each scenario ships an `exam.yaml` with its questions, answers and explanations. Questions can be:
 
-Because everything is local, a determined learner can read the answer files. That is acceptable for a self-study tool (CloudGoat and WebGoat solutions are public too). Answer files are kept away from the learner's working paths and encoded so they are not spoiled by accident.
+- **Multiple choice**: e.g. "Which service was the initial access vector?"
+- **Short answer**: e.g. "Name the IAM user the attacker created."
+- **Ordering**: put attack steps in the order they happened.
+- **Run-specific**: answers that differ per run (attacker IP, timestamps, generated resource names) are filled in from the attack engine's run log.
+
+The web never shows answers before the learner submits. Because everything is local, a determined learner can still read `exam.yaml`; that is acceptable for a self-study tool. Answers are encoded so they are not spoiled by accident.

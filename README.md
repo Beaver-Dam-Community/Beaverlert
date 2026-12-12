@@ -19,31 +19,39 @@ Beaverlert grades you on the **whole story**, not on a single alert.
 
 ## How it works
 
-```
-1. Pick a scenario     →  2. Deploy the lab      →  3. Get your defenses ready
-                            (IaC, in your account)     (logging, SIEM, EDR...)
+Requirements: Docker and an AWS account dedicated to labs.
 
-4. Launch the attack   →  5. Detect & respond    →  6. Submit your report
-   (from an external host,   (investigate logs,        (attack path + timeline,
-    human or bot pace)        contain the threat)       graded on the website)
+```
+git clone https://github.com/Beaver-Dam-Community/Beaverlert
+cd Beaverlert
+docker compose up -d            # web at http://localhost:8080
 ```
 
-1. **Pick a scenario.** Each scenario is a realistic incident with a known attack path.
-2. **Deploy the lab.** Infrastructure as code builds the target environment in your own cloud account.
-3. **Get ready.** Set up whatever detection you want to practice with before anything happens.
-4. **Launch the attack.** The attack replay runs from a separate host outside the lab, so it looks like a real external attacker. Choose **human pace** (realistic pauses) or **bot pace** (automated, fast).
-5. **Detect and respond.** Investigate the evidence and contain the threat.
-6. **Submit your report.** Enter the entry point, the resources the attacker moved through, and the timeline on the Beaverlert website. Your answer is compared with the scenario's answer key.
+1. **Pick a scenario** on the web. Its page shows the briefing and the commands to run.
+2. **Build the lab and launch the attack.** Set up your detection before the attack starts.
+   ```
+   ./beaverlert apply <scenario>
+   ./beaverlert attack <scenario>
+   ```
+3. **Investigate and respond.**
+4. **Take the exam.** Click **Grade my answers** on the scenario page and fill in the answer sheet: multiple choice, short answer, and ordering the attack timeline.
+5. **Review.** Get your score with an explanation for every question.
+6. **Clean up.**
+   ```
+   ./beaverlert destroy <scenario>
+   ```
+
+See [docs/usage-flow.md](docs/usage-flow.md) for details.
 
 ## Repository layout
 
 ```
 Beaverlert/
-├── scenarios/        # One folder per scenario (infra, attack playbook, answer key)
+├── scenarios/        # One folder per scenario (infra, attack playbook, exam)
 │   └── _template/    # Copy this to start a new scenario
 ├── engine/           # Attack replay engine (human / bot pace)
-├── cli/              # `beaverlert` command: deploy, attack, destroy
-├── web/              # Website: scenario list, report submission, grading
+├── cli/              # `beaverlert` command: apply, attack, destroy
+├── web/              # Local web (Docker): scenario pages, exam, grading
 └── docs/             # Architecture, scenario authoring guide, grading model
 ```
 
