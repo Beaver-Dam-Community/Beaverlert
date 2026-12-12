@@ -1,5 +1,5 @@
 # engine
 
-Attack replay engine. Reads a scenario's attack playbook (`scenarios/<id>/attack/`) and runs each step against the deployed lab on a schedule, at either **human pace** (realistic pauses between steps) or **bot pace** (as fast as possible).
+공격 재생 엔진입니다. 시나리오의 공격 플레이북(`scenarios/<id>/attack/`)을 읽고, 배포된 실습 환경에서 각 단계를 정해진 일정에 따라 실행합니다. **사람 속도**(단계 사이에 현실적인 대기 시간 적용)와 **봇 속도**(가능한 한 빠르게 실행)를 지원합니다.
 
-Runs from an attacker host outside the lab (for example, a separate EC2 instance), so the source IP looks external.
+출발지 IP가 외부 주소로 보이도록 실습 환경 밖의 공격자 호스트(예: 별도의 EC2 인스턴스)에서 실행합니다.

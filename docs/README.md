@@ -1,7 +1,7 @@
 # docs
 
-Design documents and guides.
+설계 문서와 가이드입니다.
 
-- Architecture overview
-- Scenario authoring guide (how to add a new scenario under `scenarios/`)
-- Grading model (how a submitted report is compared with the answer)
+- 아키텍처 개요
+- 시나리오 작성 가이드(`scenarios/` 아래에 새 시나리오를 추가하는 방법)
+- 채점 방식(제출한 보고서를 정답과 비교하는 방법)

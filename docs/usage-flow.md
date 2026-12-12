@@ -1,55 +1,55 @@
-# Usage flow
+# 사용 흐름
 
-How a learner goes from `git clone` to a graded exam. Everything runs on the learner's own machine and cloud account.
+저장소를 `git clone`으로 내려받는 단계부터 시험 채점까지의 학습 흐름입니다. 모든 구성 요소는 학습자의 컴퓨터와 클라우드 계정에서 실행됩니다.
 
-## Requirements
+## 준비물
 
-- Docker (with Docker Compose)
-- An AWS account dedicated to labs, with a CLI profile configured
+- Docker(Docker Compose 포함)
+- CLI 프로필이 설정된 실습 전용 AWS 계정
 
-## Flow
+## 진행 순서
 
-1. **Clone and enter the repo**
+1. **저장소를 복제하고 폴더로 이동**
    ```
    git clone https://github.com/Beaver-Dam-Community/Beaverlert
    cd Beaverlert
    ```
-2. **Start the web**
+2. **웹 실행**
    ```
    docker compose up -d
    ```
-   Open http://localhost:8080.
-3. **Pick a scenario on the web.** Each scenario page shows the briefing and the commands to run:
+   http://localhost:8080 에 접속합니다.
+3. **웹에서 시나리오 선택**: 각 시나리오 페이지에서 브리핑과 실행할 명령어를 확인합니다.
    ```
    ./beaverlert apply <scenario>
    ./beaverlert attack <scenario>
    ```
-4. **Build the lab and launch the attack** from the terminal, as the scenario page shows. Set up detection before running `attack`.
-5. **Open the exam.** After investigating, click **Grade my answers** on the scenario page. It opens an exam-style answer sheet.
-6. **Answer the questions**: multiple choice, short answer, ordering the attack timeline, and so on.
-7. **Submit.** Click **Grade** to score the sheet.
-8. **Review and clean up.** The result page shows the score, an explanation for every question, and the cleanup command:
+4. **인프라 생성과 공격 실행**: 시나리오 페이지의 안내에 따라 터미널에서 실행합니다. `attack`을 실행하기 전에 탐지 환경을 먼저 준비하세요.
+5. **시험지 열기**: 조사를 마친 뒤 시나리오 페이지의 **정답 채점** 버튼을 누르면 시험지가 열립니다.
+6. **문제 풀기**: 객관식, 주관식, 공격 순서 맞추기 등의 문제를 풉니다.
+7. **제출**: **채점** 버튼을 눌러 답안을 채점합니다.
+8. **결과 확인과 리소스 삭제**: 결과 페이지에서 점수, 문항별 해설, 리소스 삭제 명령어를 확인합니다.
    ```
    ./beaverlert destroy <scenario>
    ```
 
-## Components
+## 구성 요소
 
-| Piece | Role |
+| 구성 요소 | 역할 |
 |---|---|
-| `web` container | Scenario pages, exam sheets, grading, explanations |
-| `db` container | Lab state, attack run logs, submissions |
-| `./beaverlert` | CLI wrapper in the repo root. Runs Terraform and the attack engine inside a container (`docker compose run cli …`), so the learner does not install Terraform or Python |
+| `web` 컨테이너 | 시나리오 페이지, 시험지, 채점, 해설 제공 |
+| `db` 컨테이너 | 실습 환경 상태, 공격 실행 로그, 제출 답안 저장 |
+| `./beaverlert` | 저장소 루트의 CLI 래퍼. 컨테이너 안에서 Terraform과 공격 엔진을 실행하므로(`docker compose run cli …`) 학습자가 Terraform이나 Python을 설치할 필요가 없음 |
 
-The web and the CLI share the database, so a scenario page can show whether its lab is deployed and whether the attack has run.
+웹과 CLI는 데이터베이스를 공유하므로, 시나리오 페이지에서 실습 환경의 배포 여부와 공격 실행 여부를 확인할 수 있습니다.
 
-## Scenario exam
+## 시나리오 시험
 
-Each scenario ships an `exam.yaml` with its questions, answers and explanations. Questions can be:
+각 시나리오에는 문제, 정답, 해설이 담긴 `exam.yaml`이 포함됩니다. 다음과 같은 유형의 문제를 만들 수 있습니다.
 
-- **Multiple choice**: e.g. "Which service was the initial access vector?"
-- **Short answer**: e.g. "Name the IAM user the attacker created."
-- **Ordering**: put attack steps in the order they happened.
-- **Run-specific**: answers that differ per run (attacker IP, timestamps, generated resource names) are filled in from the attack engine's run log.
+- **객관식**: 예를 들어, “최초 침투에 이용된 서비스는 무엇인가요?”
+- **주관식**: 예를 들어, “공격자가 생성한 IAM 사용자의 이름은 무엇인가요?”
+- **순서 맞추기**: 공격 단계를 실제 발생 순서대로 배열합니다.
+- **실행별 문제**: 공격자 IP, 타임스탬프, 생성된 리소스 이름처럼 실행마다 달라지는 정답은 공격 엔진의 실행 로그에서 가져와 채웁니다.
 
-The web never shows answers before the learner submits. Because everything is local, a determined learner can still read `exam.yaml`; that is acceptable for a self-study tool. Answers are encoded so they are not spoiled by accident.
+웹은 학습자가 답안을 제출하기 전까지 정답을 보여주지 않습니다. 모든 파일이 로컬에 있으므로 학습자가 의도적으로 `exam.yaml`을 열어 정답을 확인할 수는 있지만, 자율 학습 도구에서는 이를 허용합니다. 실수로 정답을 보게 되는 일을 막기 위해 정답은 인코딩하여 저장합니다.

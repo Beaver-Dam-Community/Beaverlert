@@ -1,3 +1,3 @@
-# Example scenario: briefing
+# 예제 시나리오: 브리핑
 
-Describe the situation the learner starts from, what is deployed, and what they are asked to find. Do not reveal the attack path here.
+학습자가 처음 마주하는 상황, 배포되는 리소스, 조사해야 할 내용을 설명하세요. 이곳에 공격 경로를 공개하지 마세요.
