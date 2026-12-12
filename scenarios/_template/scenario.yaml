@@ -1,0 +1,10 @@
+id: example-scenario
+title: Example scenario
+difficulty: easy        # easy | medium | hard
+cloud: aws
+estimated_minutes: 60
+attack_techniques:      # MITRE ATT&CK technique IDs
+  - T1078               # Valid Accounts
+learning_goals:
+  - Find the initial access vector
+  - Reconstruct the attacker's path across resources
